@@ -1,3 +1,5 @@
+from fastapi.exceptions import RequestValidationError
+from app.handlers import validation_exception_handler
 from fastapi import FastAPI
 from app.config import settings
 from app.routers import users_router, test_router
@@ -10,6 +12,7 @@ from app.handlers import (
 
 app = FastAPI(title=settings.app_name)
 
+app.add_exception_handler(RequestValidationError, validation_exception_handler)
 app.add_exception_handler(CustomExceptionA, custom_exception_a_handler)
 app.add_exception_handler(CustomExceptionB, custom_exception_b_handler)
 app.add_exception_handler(Exception, global_exception_handler)
