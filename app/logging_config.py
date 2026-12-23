@@ -55,14 +55,14 @@ def setup_logging():
 
     # Вывод в файл с ротацией (каждый день, хранить 7 дней)
     logger.add(
-        settings.log_file,
-        rotation="1 day",
-        retention="7 days",
-        compression="gz",
-        serialize=True,  # JSON-формат для структурированного лога
-        level="ERROR",
-        enqueue=True,  # асинхронная запись
-    )
+      settings.log_file,
+      rotation=["10 MB", "1 day"],
+      retention="7 days",
+      compression="gz",
+      serialize=True,  # JSON-формат для структурированного лога
+      level="ERROR",
+      enqueue=True,  # асинхронная запись
+)
 
 
 # Инициализируем логгер при импорте
