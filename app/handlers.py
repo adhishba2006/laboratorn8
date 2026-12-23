@@ -68,3 +68,15 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
         content=problem.model_dump(),
         headers={"Content-Type": "application/problem+json"},
     )
+
+async def http_exception_handler(request: Request, exc: HTTPException):
+    await log_error(request, exc, exc.status_code)
+    return JSONResponse(
+        status_code=exc.status_code,
+        content=ErrorResponse(
+            status_code=exc.status_code,
+            error_type="HTTPException",
+            message=str(exc.detail),
+            details=None,
+        ).model_dump(),
+    )

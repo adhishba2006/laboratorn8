@@ -25,3 +25,7 @@ async def boom():
 async def echo(request: Request):
    # просто возвращаем то, что получили
    return await request.json()
+
+@router.get("/http-err")
+async def trigger_http_err():
+    raise HTTPException(status_code=403, detail="Forbidden resource")
